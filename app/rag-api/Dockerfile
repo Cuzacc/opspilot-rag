@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # ---------- Stage 1: build dependencies into an isolated virtualenv ----------
-FROM python:3.12-slim AS builder
+FROM python:3.15-slim AS builder
 
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
@@ -16,7 +16,7 @@ RUN pip install --upgrade pip \
  && find /opt/venv -type d -name "__pycache__" -prune -exec rm -rf {} +
 
 # ---------- Stage 2: minimal runtime ----------
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 LABEL org.opencontainers.image.title="opspilot-rag-api" \
       org.opencontainers.image.description="AI SRE Incident & Runbook Assistant" \
