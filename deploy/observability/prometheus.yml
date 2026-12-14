@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    environment: local
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+# Wire an Alertmanager here to route alerts (Slack / PagerDuty):
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  - job_name: opspilot-rag-api
+    scrape_interval: 5s
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["rag-api:8000"]
+        labels:
+          service: opspilot-rag-api
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

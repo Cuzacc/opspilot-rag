@@ -1,0 +1,18 @@
+apiVersion: v2
+name: opspilot
+description: OpsPilot-RAG - AI SRE Incident & Runbook Assistant (FastAPI + hybrid RAG)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.25.0-0"
+keywords:
+  - rag
+  - sre
+  - fastapi
+  - llmops
+home: https://github.com/Cuzacc/opspilot-rag
+sources:
+  - https://github.com/Cuzacc/opspilot-rag
+maintainers:
+  - name: Cuzacc
+    url: https://github.com/Cuzacc

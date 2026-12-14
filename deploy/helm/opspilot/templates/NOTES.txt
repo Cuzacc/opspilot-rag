@@ -1,0 +1,11 @@
+OpsPilot-RAG {{ .Values.image.tag | default .Chart.AppVersion }} deployed to namespace {{ .Release.Namespace }}.
+
+Open the chat UI:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "opspilot.fullname" . }} 8000:{{ .Values.service.port }}
+  open http://localhost:8000
+
+Ask from the CLI:
+  curl -s -X POST http://localhost:8000/api/v1/chat -H 'Content-Type: application/json' \
+    -d '{"question":"Pod stuck in CrashLoopBackOff","top_k":3}'
+
+LLM mode: {{ if .Values.gemini.existingSecret }}gemini (secret {{ .Values.gemini.existingSecret }}){{ else }}local-fallback (no Gemini secret configured){{ end }}

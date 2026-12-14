@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+pytest-report.xml
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+.terraform.tfstate.lock.info
+
+# Helm
+deploy/helm/**/charts/*.tgz
+
+# Private study notes (never pushed)
+local_notes/
+
+# k6 / misc
+k6-summary.json
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,9 @@
+# Keep LF line endings in the repo and working tree (YAML, shell, Makefile, Dockerfile),
+# so files mounted into Linux containers behave the same on Windows, macOS and Linux.
+* text=auto eol=lf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary

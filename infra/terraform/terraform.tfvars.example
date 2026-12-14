@@ -1,0 +1,33 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is git-ignored.
+# No secrets belong here: the Gemini API key lives in GCP Secret Manager / a K8s Secret.
+
+project_id  = "<YOUR_GCP_PROJECT_ID>"
+region      = "asia-southeast1" # Singapore
+environment = "dev"
+name_prefix = "opspilot"
+
+cluster_name    = "opspilot-autopilot"
+release_channel = "REGULAR"
+
+# Network ranges (must not overlap with other VPCs you peer with)
+subnet_cidr   = "10.10.0.0/20"
+pods_cidr     = "10.20.0.0/16"
+services_cidr = "10.30.0.0/20"
+
+enable_private_nodes = true
+
+# Restrict control-plane access to your office/VPN egress IPs.
+master_authorized_networks = [
+  # { cidr_block = "<YOUR_PUBLIC_IP>/32", display_name = "admin-workstation" },
+]
+
+# Set to false only for disposable demo environments.
+deletion_protection = true
+
+artifact_repository_id = "opspilot"
+k8s_namespace          = "opspilot"
+k8s_service_account    = "opspilot"
+
+labels = {
+  owner = "<YOUR_TEAM>"
+}

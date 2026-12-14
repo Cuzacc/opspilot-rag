@@ -1,0 +1,51 @@
+groups:
+  - name: opspilot-rag.rules
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(opspilot_http_requests_total{status=~"5.."}[5m]))
+            /
+            sum(rate(opspilot_http_requests_total[5m]))
+          ) > 0.05
+          and sum(rate(opspilot_http_requests_total[5m])) > 0.1
+        for: 5m
+        labels:
+          severity: critical
+          service: opspilot-rag-api
+        annotations:
+          summary: "OpsPilot 5xx error rate above 5%"
+          description: "5xx ratio is {{ $value | humanizePercentage }} over the last 5 minutes."
+          runbook_url: "https://github.com/Cuzacc/opspilot-rag/blob/main/app/rag-api/knowledge_base/k8s-crashloopbackoff.md"
+
+      - alert: HighRAGLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (rate(opspilot_rag_retrieval_duration_seconds_bucket[5m]))
+          ) > 0.1
+        for: 10m
+        labels:
+          severity: warning
+          service: opspilot-rag-api
+        annotations:
+          summary: "RAG retrieval p95 latency above 100ms"
+          description: "p95 retrieval latency is {{ $value | humanizeDuration }} (threshold 100ms)."
+          runbook_url: "https://github.com/Cuzacc/opspilot-rag/blob/main/app/rag-api/knowledge_base/high-p95-latency.md"
+
+      - alert: LowCacheHitRatio
+        expr: |
+          (
+            sum(rate(opspilot_cache_requests_total{outcome="hit"}[15m]))
+            /
+            sum(rate(opspilot_cache_requests_total{outcome=~"hit|miss"}[15m]))
+          ) < 0.2
+          and sum(rate(opspilot_cache_requests_total{outcome=~"hit|miss"}[15m])) > 0.05
+        for: 15m
+        labels:
+          severity: warning
+          service: opspilot-rag-api
+        annotations:
+          summary: "OpsPilot cache hit ratio below 20%"
+          description: "Cache hit ratio is {{ $value | humanizePercentage }} over 15 minutes."
+          runbook_url: "https://github.com/Cuzacc/opspilot-rag/blob/main/app/rag-api/knowledge_base/redis-cache-eviction.md"
